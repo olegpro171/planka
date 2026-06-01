@@ -57,6 +57,16 @@ const deleteList = (id, headers) =>
     },
   }));
 
+const duplicateList = (id, data, headers) =>
+  socket.post(`/lists/${id}/duplicate`, data, headers).then((body) => ({
+    ...body,
+    included: {
+      ...body.included,
+      cards: body.included.cards.map(transformCard),
+      attachments: body.included.attachments.map(transformAttachment),
+    },
+  }));
+
 /* Event handlers */
 
 const makeHandleListDelete = (next) => (body) => {
@@ -77,5 +87,6 @@ export default {
   moveListCards,
   clearList,
   deleteList,
+  duplicateList,
   makeHandleListDelete,
 };

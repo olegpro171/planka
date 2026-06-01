@@ -201,6 +201,48 @@ const handleListDelete = (list, cards) => ({
   },
 });
 
+const duplicateList = (id) => ({
+  type: ActionTypes.LIST_DUPLICATE,
+  payload: {
+    id,
+  },
+});
+
+duplicateList.success = (
+  list,
+  cards,
+  cardMemberships,
+  cardLabels,
+  taskLists,
+  tasks,
+  attachments,
+  customFieldGroups,
+  customFields,
+  customFieldValues,
+) => ({
+  type: ActionTypes.LIST_DUPLICATE__SUCCESS,
+  payload: {
+    list,
+    cards,
+    cardMemberships,
+    cardLabels,
+    taskLists,
+    tasks,
+    attachments,
+    customFieldGroups,
+    customFields,
+    customFieldValues,
+  },
+});
+
+duplicateList.failure = (id, error) => ({
+  type: ActionTypes.LIST_DUPLICATE__FAILURE,
+  payload: {
+    id,
+    error,
+  },
+});
+
 export default {
   createList,
   handleListCreate,
@@ -212,4 +254,5 @@ export default {
   handleListClear,
   deleteList,
   handleListDelete,
+  duplicateList,
 };

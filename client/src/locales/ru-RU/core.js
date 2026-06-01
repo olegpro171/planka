@@ -321,6 +321,8 @@ export default {
         'Исходная карточка больше не доступна для копирования.',
       sourceCardIsNoLongerAvailableForMoving:
         'Исходная карточка больше не доступна для перемещения.',
+      sourceListIsNoLongerAvailableForCopying:
+        'Исходный список больше не доступен для копирования.',
       stopwatch: 'Секундомер',
       story: 'История',
       subscribeToCardWhenCommenting: 'Подписаться на карточку при комментировании',
@@ -454,6 +456,8 @@ export default {
       dismissAll: 'Отклонить все',
       download: 'Скачать',
       duplicateCard_title: 'Дублировать карточку',
+      duplicateList: 'Дублировать список',
+      duplicateList_title: 'Дублировать список',
       edit: 'Изменить',
       editAvatar_title: 'Изменить аватар',
       editColor_title: 'Изменить цвет',

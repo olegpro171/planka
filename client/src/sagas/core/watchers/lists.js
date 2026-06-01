@@ -44,5 +44,8 @@ export default function* listsWatchers() {
     takeEvery(EntryActionTypes.LIST_DELETE_HANDLE, ({ payload: { list, cards } }) =>
       services.handleListDelete(list, cards),
     ),
+    takeEvery(EntryActionTypes.LIST_DUPLICATE, ({ payload: { id } }) =>
+      services.duplicateList(id),
+    ),
   ]);
 }

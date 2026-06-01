@@ -120,6 +120,7 @@ export default class extends BaseModel {
       case ActionTypes.LIST_SORT__SUCCESS:
       case ActionTypes.LIST_CARDS_MOVE__SUCCESS:
       case ActionTypes.LIST_CLEAR__SUCCESS:
+      case ActionTypes.LIST_DUPLICATE__SUCCESS:
         List.upsert(prepareList(payload.list));
 
         break;

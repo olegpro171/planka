@@ -76,6 +76,7 @@ export default class extends BaseModel {
       case ActionTypes.CARD_CREATE_HANDLE:
       case ActionTypes.CARD_TRANSFER__SUCCESS:
       case ActionTypes.CARD_DUPLICATE__SUCCESS:
+      case ActionTypes.LIST_DUPLICATE__SUCCESS:
         payload.customFieldValues.forEach((customFieldValue) => {
           CustomFieldValue.upsert(prepareCustomFieldValue(customFieldValue));
         });

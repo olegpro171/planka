@@ -167,6 +167,7 @@ module.exports.routes = {
   'GET /api/lists/:id': 'lists/show',
   'PATCH /api/lists/:id': 'lists/update',
   'POST /api/lists/:id/sort': 'lists/sort',
+  'POST /api/lists/:id/duplicate': 'lists/duplicate',
   'POST /api/lists/:id/move-cards': 'lists/move-cards',
   'POST /api/lists/:id/clear': 'lists/clear',
   'DELETE /api/lists/:id': 'lists/delete',

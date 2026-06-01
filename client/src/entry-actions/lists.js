@@ -95,6 +95,13 @@ const handleListDelete = (list, cards) => ({
   },
 });
 
+const duplicateList = (id) => ({
+  type: EntryActionTypes.LIST_DUPLICATE,
+  payload: {
+    id,
+  },
+});
+
 export default {
   createListInCurrentBoard,
   handleListCreate,
@@ -108,4 +115,5 @@ export default {
   handleListClear,
   deleteList,
   handleListDelete,
+  duplicateList,
 };

@@ -261,6 +261,67 @@ export function* handleListDelete(list, cards) {
   yield put(actions.handleListDelete(list, cards));
 }
 
+export function* duplicateList(id) {
+  const { boardId } = yield select(selectors.selectListById, id);
+
+  const listIds = yield select(selectors.selectKanbanListIdsForCurrentBoard);
+  const index = listIds.indexOf(id);
+  const position = yield select(selectors.selectNextListPosition, boardId, index + 1);
+
+  let list;
+  let cards;
+  let cardMemberships;
+  let cardLabels;
+  let taskLists;
+  let tasks;
+  let attachments;
+  let customFieldGroups;
+  let customFields;
+  let customFieldValues;
+
+  try {
+    ({
+      item: list,
+      included: {
+        cards,
+        cardMemberships,
+        cardLabels,
+        taskLists,
+        tasks,
+        attachments,
+        customFieldGroups,
+        customFields,
+        customFieldValues,
+      },
+    } = yield call(request, api.duplicateList, id, {
+      position,
+    }));
+  } catch (error) {
+    yield put(actions.duplicateList.failure(id, error));
+
+    yield call(toast, {
+      type: ToastTypes.SOURCE_LIST_NOT_COPYABLE,
+    });
+
+    return;
+  }
+
+  yield put(
+    actions.duplicateList.success(
+      list,
+      cards,
+      cardMemberships,
+      cardLabels,
+      taskLists,
+      tasks,
+      attachments,
+      customFieldGroups,
+      customFields,
+      customFieldValues,
+    ),
+  );
+}
+
 export default {
   createList,
   createListInCurrentBoard,
@@ -275,4 +336,5 @@ export default {
   handleListClear,
   deleteList,
   handleListDelete,
+  duplicateList,
 };
