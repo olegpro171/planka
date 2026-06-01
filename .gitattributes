@@ -1,1 +1,7 @@
 client/src/lib/custom-ui/styles.css linguist-vendored
+
+# Force LF for shell scripts regardless of a clone's git config. Without this, a
+# Windows clone with global core.autocrlf=true rewrites them to CRLF; inside the
+# Linux image that turns server/start.sh's shebang into "#!/bin/bash\r" and the
+# container dies with "exec ./start.sh: not found" (exit 127).
+*.sh text eol=lf
